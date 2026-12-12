@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 500 12px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .box-title { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .box-body { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .arrow { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="480" y="34" text-anchor="middle" class="title">AdaptGuard + Adaption AutoScientist Post-Training Architecture</text>
+  <text x="480" y="54" text-anchor="middle" class="sub">Budget-Aware Data Curation, Curriculum Replay Mixing, and LoRA Win-Rate Optimization</text>
+
+  <!-- Stage 1 -->
+  <rect x="30" y="85" width="200" height="190" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
+  <rect x="30" y="85" width="200" height="36" rx="8" fill="#2563eb" />
+  <text x="130" y="108" text-anchor="middle" class="box-title">1. Data Curation</text>
+  <text x="44" y="144" class="box-body">- Length &amp; quality filter</text>
+  <text x="44" y="166" class="box-body">- SHA-256 exact dedup</text>
+  <text x="44" y="188" class="box-body">- 3-gram Jaccard dedup</text>
+  <text x="44" y="210" class="box-body">- Eval leakage guard</text>
+  <text x="44" y="240" class="sub">Output: Clean Domain Set</text>
+
+  <line x1="230" y1="180" x2="268" y2="180" class="arrow" />
+
+  <!-- Stage 2 -->
+  <rect x="270" y="85" width="205" height="190" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <rect x="270" y="85" width="205" height="36" rx="8" fill="#059669" />
+  <text x="372" y="108" text-anchor="middle" class="box-title">2. Replay Scheduler</text>
+  <text x="284" y="144" class="box-body">- Domain + General mix</text>
+  <text x="284" y="166" class="box-body">- Static ratio alpha (0-50%)</text>
+  <text x="284" y="188" class="box-body">- Curriculum annealing:</text>
+  <text x="292" y="208" class="box-body">1.4a -&gt; 0.6a across epochs</text>
+  <text x="284" y="240" class="sub">Mitigates forgetting</text>
+
+  <line x1="475" y1="180" x2="513" y2="180" class="arrow" />
+
+  <!-- Stage 3 -->
+  <rect x="515" y="85" width="205" height="190" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+  <rect x="515" y="85" width="205" height="36" rx="8" fill="#7c3aed" />
+  <text x="617" y="108" text-anchor="middle" class="box-title">3. AutoScientist Loop</text>
+  <text x="529" y="144" class="box-body">- Adaptive Data Forge</text>
+  <text x="529" y="166" class="box-body">- Frozen base + LoRA (r=16)</text>
+  <text x="529" y="188" class="box-body">- SFT / DPO optimization</text>
+  <text x="529" y="210" class="box-body">- Cost estimate=True gate</text>
+  <text x="529" y="240" class="sub">Adaption SDK &amp; PyTorch</text>
+
+  <line x1="720" y1="180" x2="758" y2="180" class="arrow" />
+
+  <!-- Stage 4 -->
+  <rect x="760" y="85" width="170" height="190" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <rect x="760" y="85" width="170" height="36" rx="8" fill="#d97706" />
+  <text x="845" y="108" text-anchor="middle" class="box-title">4. Eval &amp; Gate</text>
+  <text x="774" y="144" class="box-body">- Domain Accuracy</text>
+  <text x="774" y="166" class="box-body">- General Retention</text>
+  <text x="774" y="188" class="box-body">- Forgetting Delta</text>
+  <text x="774" y="210" class="box-body">- Harmonic &amp; Win-Rate</text>
+  <text x="774" y="240" class="sub">Export Best LoRA</text>
+
+  <text x="480" y="325" text-anchor="middle" class="sub">Team Power Rangers (ID: 24) — 3SVK National Research &amp; Cloud Innovation Challenge Season 4</text>
+</svg>

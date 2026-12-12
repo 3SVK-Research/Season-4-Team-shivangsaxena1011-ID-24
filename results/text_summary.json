@@ -1,0 +1,62 @@
+[
+  {
+    "curation_mode": "curated",
+    "schedule": "curriculum",
+    "general_ratio": 0.4,
+    "raw_domain_count": 480.0,
+    "curated_domain_count": 109.66666666666667,
+    "base_general_acc": 1.0,
+    "post_general_acc": 1.0,
+    "post_domain_acc": 0.6402777830759684,
+    "forgetting_delta": 0.0,
+    "harmonic_score": 0.780333817799456
+  },
+  {
+    "curation_mode": "curated",
+    "schedule": "static",
+    "general_ratio": 0.0,
+    "raw_domain_count": 480.0,
+    "curated_domain_count": 109.66666666666667,
+    "base_general_acc": 1.0,
+    "post_general_acc": 0.987500011920929,
+    "post_domain_acc": 0.7763888835906982,
+    "forgetting_delta": 0.012499988079071045,
+    "harmonic_score": 0.8645965240755012
+  },
+  {
+    "curation_mode": "curated",
+    "schedule": "static",
+    "general_ratio": 0.4,
+    "raw_domain_count": 480.0,
+    "curated_domain_count": 109.66666666666667,
+    "base_general_acc": 1.0,
+    "post_general_acc": 1.0,
+    "post_domain_acc": 0.6569444537162781,
+    "forgetting_delta": 0.0,
+    "harmonic_score": 0.7916998008072099
+  },
+  {
+    "curation_mode": "raw",
+    "schedule": "static",
+    "general_ratio": 0.0,
+    "raw_domain_count": 480.0,
+    "curated_domain_count": 480.0,
+    "base_general_acc": 1.0,
+    "post_general_acc": 0.9930555621782938,
+    "post_domain_acc": 0.9986111124356588,
+    "forgetting_delta": 0.006944437821706136,
+    "harmonic_score": 0.995818778751091
+  },
+  {
+    "curation_mode": "raw",
+    "schedule": "static",
+    "general_ratio": 0.4,
+    "raw_domain_count": 480.0,
+    "curated_domain_count": 480.0,
+    "base_general_acc": 1.0,
+    "post_general_acc": 1.0,
+    "post_domain_acc": 0.9736111164093018,
+    "forgetting_delta": 0.0,
+    "harmonic_score": 0.9863170955986057
+  }
+]

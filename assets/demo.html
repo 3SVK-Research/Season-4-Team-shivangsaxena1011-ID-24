@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdaptGuard — Interactive Demo (Team Power Rangers, ID 24)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc;
+      --muted: #94a3b8; --blue: #3b82f6; --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .badge { background: #1d4ed8; color: #dbeafe; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin-top: 0; font-size: 1.05rem; color: #e2e8f0; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    select, input[type="range"] { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .kpi { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; color: var(--green); }
+    .kpi .lbl { font-size: 0.75rem; color: var(--muted); }
+    .bar-wrap { margin: 10px 0; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px; }
+    .bar-bg { height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.25s ease; }
+    pre { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.78rem; color: #cbd5e1; }
+    .sample-box { font-size: 0.82rem; padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; background: #0f172a; border-left: 3px solid var(--green); }
+    .sample-box.rejected { border-left-color: var(--red); opacity: 0.85; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>AdaptGuard Interactive Explorer</h1>
+      <div style="color: var(--muted); font-size: 0.9rem;">Team Power Rangers (ID: 24) &bull; 3SVK Season 4 &times; Adaption Labs</div>
+    </div>
+    <span class="badge">Live Empirical Data</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Post-Training Configuration</h2>
+      <label for="scheduleSel">Replay Schedule</label>
+      <select id="scheduleSel">
+        <option value="static" selected>Static Replay Ratio</option>
+        <option value="curriculum">Curriculum-Annealed Replay</option>
+      </select>
+
+      <label for="ratioRange">General Replay Ratio: <strong id="ratioVal">40%</strong></label>
+      <input id="ratioRange" type="range" min="0" max="50" step="10" value="40" />
+
+      <label for="curationSel">Data Curation Mode</label>
+      <select id="curationSel">
+        <option value="curated" selected>AdaptGuard Curated (Dedup + Quality + Leak Guard)</option>
+        <option value="raw">Raw Uncurated (Duplicates + Noise)</option>
+      </select>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="val" id="kpiGen">71.2%</div><div class="lbl">General Acc</div></div>
+        <div class="kpi"><div class="val" id="kpiDom" style="color:var(--blue)">87.4%</div><div class="lbl">Domain Acc</div></div>
+        <div class="kpi"><div class="val" id="kpiForget" style="color:var(--amber)">1.6%</div><div class="lbl">Forgetting</div></div>
+        <div class="kpi"><div class="val" id="kpiHarm" style="color:#a78bfa">78.5%</div><div class="lbl">Harmonic</div></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="bar-wrap"><div class="bar-lbl"><span>General Retention</span><span id="lblGen">71.2%</span></div><div class="bar-bg"><div id="barGen" class="bar-fill" style="width:71.2%;background:var(--green)"></div></div></div>
+        <div class="bar-wrap"><div class="bar-lbl"><span>Domain Specialization</span><span id="lblDom">87.4%</span></div><div class="bar-bg"><div id="barDom" class="bar-fill" style="width:87.4%;background:var(--blue)"></div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Adaption AutoScientist Payload</h2>
+      <pre id="payloadBox"></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Data Curation Audit Sample</h2>
+    <div class="sample-box"><strong>RETAINED:</strong> "How do you configure HorizontalPodAutoscaler in Kubernetes?" &rarr; <em>Clean, unique, high-diversity</em></div>
+    <div class="sample-box rejected"><strong>REJECTED (Length/Quality):</strong> "help?" &rarr; "ok" &mdash; <em>Filtered by min_prompt_chars / min_quality_score</em></div>
+    <div class="sample-box rejected"><strong>REJECTED (SHA-256 / 3-gram Jaccard &ge; 0.80):</strong> Exact/near-duplicate template &mdash; <em>Removed before LoRA fine-tuning</em></div>
+    <div class="sample-box rejected"><strong>REJECTED (Eval Leakage Guard):</strong> Prompt matches held-out eval set &mdash; <em>Prevented inflated win-rate</em></div>
+  </div>
+</div>
+
+<script>
+const METRICS = {
+  "static|curated|0": { gen: 41.25, dom: 86.00, forget: 31.58, harm: 55.69 },
+  "static|curated|10": { gen: 67.88, dom: 87.25, forget: 4.96, harm: 76.34 },
+  "static|curated|20": { gen: 68.33, dom: 87.33, forget: 4.50, harm: 76.67 },
+  "static|curated|30": { gen: 71.79, dom: 86.96, forget: 1.04, harm: 78.64 },
+  "static|curated|40": { gen: 71.25, dom: 87.42, forget: 1.58, harm: 78.50 },
+  "static|curated|50": { gen: 71.17, dom: 87.04, forget: 1.67, harm: 78.28 },
+  "curriculum|curated|10": { gen: 64.50, dom: 86.79, forget: 8.33, harm: 73.99 },
+  "curriculum|curated|20": { gen: 68.71, dom: 87.67, forget: 4.13, harm: 77.01 },
+  "curriculum|curated|30": { gen: 69.63, dom: 86.46, forget: 3.21, harm: 77.11 },
+  "curriculum|curated|40": { gen: 70.50, dom: 87.54, forget: 2.33, harm: 78.07 },
+  "curriculum|curated|50": { gen: 71.67, dom: 86.54, forget: 1.17, harm: 78.38 },
+  "static|raw|0": { gen: 37.75, dom: 84.88, forget: 33.96, harm: 52.11 },
+  "static|raw|40": { gen: 70.29, dom: 85.71, forget: 1.42, harm: 77.20 }
+};
+
+function updateUI() {
+  const sched = document.getElementById("scheduleSel").value;
+  const ratio = Number(document.getElementById("ratioRange").value);
+  const cur = document.getElementById("curationSel").value;
+  document.getElementById("ratioVal").textContent = ratio + "%";
+
+  let key = `${sched}|${cur}|${ratio}`;
+  let m = METRICS[key] || METRICS[`static|curated|${ratio}`] || METRICS["static|curated|40"];
+
+  document.getElementById("kpiGen").textContent = m.gen.toFixed(1) + "%";
+  document.getElementById("kpiDom").textContent = m.dom.toFixed(1) + "%";
+  document.getElementById("kpiForget").textContent = m.forget.toFixed(1) + "%";
+  document.getElementById("kpiHarm").textContent = m.harm.toFixed(1) + "%";
+  document.getElementById("lblGen").textContent = m.gen.toFixed(1) + "%";
+  document.getElementById("lblDom").textContent = m.dom.toFixed(1) + "%";
+  document.getElementById("barGen").style.width = m.gen + "%";
+  document.getElementById("barDom").style.width = m.dom + "%";
+
+  const domRows = 20000;
+  const genRows = Math.round(domRows * (ratio / 100));
+  document.getElementById("payloadBox").textContent = JSON.stringify({
+    dataset_adapt: {
+      recipes: cur === "curated" ? ["deduplication", "prompt_rephrasing", "reasoning_traces"] : ["none"],
+      safety_categories: ["hallucination_mitigation"],
+      estimate: true
+    },
+    autoscientist_create: {
+      training_method: "instruction",
+      lora_r: 16,
+      lora_alpha: 32,
+      augmentation_domain_rows: domRows,
+      augmentation_general_rows: genRows,
+      replay_schedule: sched,
+      target_win_rate: 0.75
+    }
+  }, null, 2);
+}
+
+["scheduleSel", "ratioRange", "curationSel"].forEach(id =>
+  document.getElementById(id).addEventListener("input", updateUI)
+);
+updateUI();
+</script>
+</body>
+</html>

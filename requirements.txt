@@ -1,0 +1,10 @@
+numpy>=1.26.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+torch>=2.2.0
+matplotlib>=3.8.0
+pandas>=2.1.0
+pytest>=8.0.0
+nbformat>=5.9.0
+# Optional live Adaption Labs SDK (required only for live cloud runs with ADAPTION_API_KEY)
+adaption>=0.16.0

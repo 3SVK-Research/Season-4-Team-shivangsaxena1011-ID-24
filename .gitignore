@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.tgz
+.DS_Store
+Thumbs.db
